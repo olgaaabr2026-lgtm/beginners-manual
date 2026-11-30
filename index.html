@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude for Finance Leaders — A Beginner's Manual</title>
+<style>
+:root{
+  --bg:#0f1218; --panel:#161b24; --panel2:#1c2330; --line:#2a3342;
+  --text:#e6e9ef; --muted:#9aa4b5; --accent:#d97757; --accent2:#e8a87c;
+  --blue:#6ea8fe; --green:#5fc48a; --yellow:#f2c14e; --red:#ef6b6b;
+  --code:#0b0e13; --sidebar:270px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+
+/* Sidebar */
+nav#sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar);background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:22px 0 40px;z-index:20}
+.brand{padding:0 22px 18px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.brand .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand .dot{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#1a0f0a;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:12.5px;margin-top:6px}
+.navgroup{padding:10px 22px 4px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+nav#sidebar a.nl{display:block;padding:6px 22px 6px 26px;color:#c8cfdb;font-size:14px;border-left:3px solid transparent}
+nav#sidebar a.nl:hover{background:var(--panel2);text-decoration:none}
+nav#sidebar a.nl.active{border-left-color:var(--accent);background:var(--panel2);color:#fff}
+.progress{margin:14px 22px 0;font-size:12px;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .3s}
+
+#menuBtn{display:none;position:fixed;top:12px;left:12px;z-index:30;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer}
+
+/* Main */
+main{margin-left:var(--sidebar);padding:40px 56px 120px;max-width:1080px}
+header.hero{padding:34px 36px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(1200px 300px at 0% 0%,rgba(217,119,87,.18),transparent 60%),var(--panel);margin-bottom:36px}
+header.hero h1{margin:0 0 8px;font-size:34px;line-height:1.2}
+header.hero p{margin:6px 0;color:#cdd3de}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:#cdd3de}
+
+section{padding-top:24px;margin-bottom:46px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h2{font-size:26px;margin:10px 0 6px;display:flex;align-items:center;gap:12px}
+h2 .num{font-size:13px;font-weight:700;color:#1a0f0a;background:var(--accent);border-radius:6px;padding:2px 8px}
+h3{font-size:19px;margin:28px 0 8px;color:#f3f5f9}
+h4{font-size:16px;margin:20px 0 6px;color:var(--accent2)}
+.lead{color:#cdd3de;font-size:17px;margin-top:2px}
+p{margin:10px 0}
+ul,ol{padding-left:22px} li{margin:5px 0}
+strong{color:#fff}
+kbd{font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel2);padding:1px 6px;border-radius:5px;color:#f0c6a8}
+
+/* Boxes */
+.box{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--panel);border-radius:10px;padding:14px 18px;margin:16px 0}
+.box.tip{border-left-color:var(--green)}
+.box.warn{border-left-color:var(--yellow)}
+.box.danger{border-left-color:var(--red)}
+.box.note{border-left-color:var(--accent)}
+.box .bt{font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+.box.tip .bt{color:var(--green)} .box.warn .bt{color:var(--yellow)} .box.danger .bt{color:var(--red)} .box.note .bt{color:var(--accent2)} .box .bt{color:var(--blue)}
+
+/* Grid cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{margin-top:0}
+.card .ic{font-size:22px}
+.card p{margin:6px 0;color:#cdd3de;font-size:14.5px}
+
+/* Tables */
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel);border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:#fff;font-weight:600}
+tr:last-child td{border-bottom:none}
+
+/* Steps */
+ol.steps{list-style:none;counter-reset:s;padding-left:0}
+ol.steps>li{counter-increment:s;position:relative;padding:12px 16px 12px 58px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+ol.steps>li::before{content:counter(s);position:absolute;left:16px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#1a0f0a;font-weight:800;display:grid;place-items:center;font-size:14px}
+
+/* Prompt blocks */
+.prompt{position:relative;background:var(--code);border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+.prompt .ph{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.prompt pre{margin:0;padding:14px 16px;white-space:pre-wrap;word-wrap:break-word;font:13.8px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e4e7ee}
+.copy{background:transparent;border:1px solid var(--line);color:#cdd3de;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer}
+.copy:hover{border-color:var(--accent);color:#fff}
+.copy.ok{border-color:var(--green);color:var(--green)}
+
+/* Compare */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.cmp>div{border-radius:10px;padding:14px 16px;border:1px solid var(--line);background:var(--panel)}
+.cmp .bad{border-top:3px solid var(--red)} .cmp .good{border-top:3px solid var(--green)}
+.cmp .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.cmp .bad .lbl{color:var(--red)} .cmp .good .lbl{color:var(--green)}
+.cmp p{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;margin:0;color:#dfe3ea}
+
+/* Checklist */
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:6px 0;cursor:pointer}
+.check input{margin-top:5px;accent-color:var(--green);width:16px;height:16px}
+.check label.done span{color:var(--muted);text-decoration:line-through}
+
+/* Details */
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+details summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+details summary::before{content:"▸ ";color:var(--accent)}
+details[open] summary::before{content:"▾ "}
+details>div{padding-bottom:12px}
+
+/* Diagram */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.flow .n{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.flow .a{color:var(--accent)}
+
+.mode-badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);margin-right:4px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px;margin-top:50px}
+
+@media(max-width:900px){
+  nav#sidebar{transform:translateX(-100%);transition:transform .25s}
+  nav#sidebar.open{transform:none}
+  #menuBtn{display:block}
+  main{margin-left:0;padding:64px 18px 80px}
+  .cmp{grid-template-columns:1fr}
+  header.hero{padding:24px 20px}
+  header.hero h1{font-size:27px}
+}
+@media print{
+  nav#sidebar,#menuBtn,.copy{display:none}
+  main{margin:0;padding:0;max-width:none}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+
+<button id="menuBtn" aria-label="Open menu">☰ Contents</button>
+
+<nav id="sidebar">
+  <div class="brand">
+    <div class="logo"><div class="dot">C</div>Claude Manual</div>
+    <small>For finance &amp; O&amp;G leaders starting from zero</small>
+  </div>
+  <div class="navgroup">Start here</div>
+  <a class="nl" href="#welcome">How to use this guide</a>
+  <a class="nl" href="#what">1. What Claude is</a>
+  <a class="nl" href="#setup">2. Setting up (30 min)</a>
+  <div class="navgroup">The three ways to work</div>
+  <a class="nl" href="#chat">3. Chat — ask &amp; think</a>
+  <a class="nl" href="#prompting">4. How to ask well</a>
+  <a class="nl" href="#cowork">5. Cowork — hand over tasks</a>
+  <a class="nl" href="#code">6. Claude Code — build tools</a>
+  <div class="navgroup">Apply it</div>
+  <a class="nl" href="#usecases">7. Use cases for your role</a>
+  <a class="nl" href="#safety">8. Confidentiality &amp; accuracy</a>
+  <a class="nl" href="#plan">9. 30-day learning plan</a>
+  <a class="nl" href="#faq">10. FAQ &amp; troubleshooting</a>
+  <a class="nl" href="#glossary">11. Glossary</a>
+  <a class="nl" href="#cheatsheet">12. One-page cheat sheet</a>
+  <div class="progress">Your progress (checklists)
+    <div class="bar"><i id="pbar"></i></div>
+    <span id="ptext">0 of 0 done</span>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero" id="top">
+  <h1>Claude for Finance Leaders<br>A practical beginner's manual</h1>
+  <p>Written for a senior finance executive with 20+ years in Oil &amp; Gas — upstream, downstream and trading; planning &amp; budgeting, controlling, treasury, structured finance, M&amp;A, and setting up new ventures in Russia, Federal Iraq (Dubai office) and Oman.</p>
+  <p>No technical background needed. Every section has step-by-step actions and ready-to-copy prompts.</p>
+  <div class="tags">
+    <span class="tag">Chat</span><span class="tag">Cowork (tasks)</span><span class="tag">Claude Code</span><span class="tag">Prompt library</span><span class="tag">Confidentiality rules</span><span class="tag">Status: November 2026</span>
+  </div>
+</header>
+
+<!-- WELCOME -->
+<section id="welcome">
+  <h2>How to use this guide</h2>
+  <p class="lead">Think of Claude as a very fast, very well-read analyst who joined your team yesterday. Smart, tireless, but knows nothing about your company until you tell it — and occasionally confidently wrong. Your job is to brief it well and check its work, exactly as you would with a new hire.</p>
+  <div class="grid">
+    <div class="card"><div class="ic">⏱️</div><h4>If you have 15 minutes</h4><p>Read sections 1, 2 and 4. Then try three prompts from section 7 in Chat.</p></div>
+    <div class="card"><div class="ic">📅</div><h4>If you have a week</h4><p>Follow the first week of the 30-day plan (section 9). Tick the checklists as you go — progress is shown in the sidebar.</p></div>
+    <div class="card"><div class="ic">🧭</div><h4>If you just need an answer</h4><p>Jump to the FAQ (section 10) or the one-page cheat sheet (section 12).</p></div>
+  </div>
+  <div class="box warn"><div class="bt">Screens change often</div>Claude's interface is updated frequently and new features roll out gradually, so your screen may look slightly different from the descriptions here. Button names below were checked against Anthropic's help pages in November 2026. If something is missing, look for a similar label — or simply ask Claude: <em>"Where do I find X in the Claude app?"</em></div>
+</section>
+
+<!-- 1 WHAT -->
+<section id="what">
+  <h2><span class="num">1</span> What Claude is — in plain words</h2>
+  <p><strong>Claude</strong> is an AI assistant made by the company Anthropic. You write to it in normal language (English, Russian, Arabic — all fine), and it answers, analyses, drafts, calculates, and — increasingly — <em>does work for you</em>: builds spreadsheets, decks and documents, reads folders of files, and runs multi-step tasks.</p>
+
+  <h3>The three ways of working</h3>
+  <p>The same Claude can be used in three "modes". The easiest way to remember them is by analogy with people on a finance team:</p>
+  <div class="tw"><table>
+    <tr><th>Mode</th><th>Analogy</th><th>You use it to…</th><th>Typical result</th></tr>
+    <tr><td><strong>Chat</strong></td><td>A sharp advisor you talk to</td><td>Ask questions, think through a problem, draft an email, explain a term, review a paragraph</td><td>An answer in the conversation</td></tr>
+    <tr><td><strong>Cowork</strong> (tasks)</td><td>An analyst you hand a job to</td><td>"Go through these 40 invoices and build a reconciliation", "Make a 10-slide board deck from this analysis"</td><td>Finished files: Excel with formulas, PowerPoint-compatible deck, Word-style document</td></tr>
+    <tr><td><strong>Claude Code</strong></td><td>A developer who builds tools</td><td>Build a reusable script, a small app, a dashboard, an automation that runs every month</td><td>Working code / tools on your computer</td></tr>
+  </table></div>
+
+  <div class="box note"><div class="bt">Important update (September 2026)</div>Anthropic has merged Chat and Cowork into <strong>one Claude</strong>. In the new experience, you no longer choose "Chat" or "Cowork" — you just describe what you need, and Claude decides whether to answer quickly or to run a whole task. The new experience is rolling out gradually to Pro, Max and Ultra plans; on Team and Enterprise plans it appears where the company's admin has switched it on. <br><br><strong>How to tell which one you have:</strong> if your message box still shows <em>"Chat"</em> and <em>"Cowork"</em> options, you have the older layout; if it doesn't, you have the new one. Everything in this manual works in both — only the buttons differ. Claude Code stays separate, in its own <strong>"Code"</strong> tab.</div>
+
+  <h3>Where you can use Claude</h3>
+  <div class="grid">
+    <div class="card"><div class="ic">🌐</div><h4>Web</h4><p><a href="https://claude.ai" target="_blank">claude.ai</a> in any browser. Good for chatting and cloud tasks.</p></div>
+    <div class="card"><div class="ic">💻</div><h4>Desktop app (recommended)</h4><p>For Mac, Windows (Linux in beta). Needed for working with <strong>folders on your computer</strong>, and it includes Claude Code. Download at <a href="https://claude.com/download" target="_blank">claude.com/download</a>.</p></div>
+    <div class="card"><div class="ic">📱</div><h4>Mobile app</h4><p>iOS and Android. Check on tasks started at your desk, answer Claude's questions, start new tasks on the go.</p></div>
+  </div>
+
+  <h3>Plans (what you pay for)</h3>
+  <div class="tw"><table>
+    <tr><th>Plan</th><th>Price (USD)</th><th>Good for</th></tr>
+    <tr><td>Free</td><td>$0</td><td>Trying basic chat. No Claude Code, no Cowork.</td></tr>
+    <tr><td><strong>Pro</strong></td><td>$20/month (or $17/month billed annually)</td><td><strong>Recommended start</strong> for an individual: chat, tasks, Claude Code</td></tr>
+    <tr><td>Max</td><td>$100/month</td><td>Heavy daily use, long tasks</td></tr>
+    <tr><td>Ultra</td><td>$200/month</td><td>Very heavy use</td></tr>
+    <tr><td>Team</td><td>From $20–25/seat/month (Standard) or $100–125 (Premium)</td><td>Companies: admin controls, data not used for training by default</td></tr>
+    <tr><td>Enterprise</td><td>Custom (seat + usage)</td><td>Large organisations, SSO, compliance</td></tr>
+  </table></div>
+  <p style="font-size:14px;color:var(--muted)">Prices from claude.com/pricing as of 30 November 2026; may vary by country and tax.</p>
+
+  <h3>Models — the "engines" inside Claude</h3>
+  <p>Claude comes in several models. You pick one in the <strong>model picker</strong> (a dropdown near the message box). The current family is:</p>
+  <ul>
+    <li><strong>Fable 5.2</strong> — Anthropic's most powerful publicly available model; for the hardest analysis and long, complex work.</li>
+    <li><strong>Opus 5.5</strong> — very strong for complex reasoning, modelling and long documents.</li>
+    <li><strong>Sonnet 5.5</strong> — the fast, capable everyday workhorse.</li>
+    <li><strong>Haiku 5.5</strong> — the fastest and lightest; quick, simple tasks.</li>
+  </ul>
+  <div class="box tip"><div class="bt">Simple rule</div>Use the default model for everyday work. Switch to a stronger model (Opus / Fable) for a complicated financial model review, a long contract, or a multi-step analysis. Stronger models use more of your plan's limits.</div>
+</section>
+
+<!-- 2 SETUP -->
+<section id="setup">
+  <h2><span class="num">2</span> Setting up — your first 30 minutes</h2>
+  <p class="lead">Do this once. It makes every later conversation better and safer.</p>
+  <ol class="steps">
+    <li><strong>Create an account.</strong> Go to <a href="https://claude.ai" target="_blank">claude.ai</a> → sign up with your email or Google account. If your company gives you a Team/Enterprise seat, use the invitation link from your admin instead.</li>
+    <li><strong>Choose a plan.</strong> Start with <strong>Pro</strong> (Settings → Billing / Upgrade). Free is enough to look around, but has no Claude Code and no Cowork.</li>
+    <li><strong>Install the desktop app.</strong> Download from <a href="https://claude.com/download" target="_blank">claude.com/download</a>, install, and sign in with the same account. Keep it updated — some features need the latest version.</li>
+    <li><strong>Set your privacy choice.</strong> On personal plans (Free, Pro, Max), go to <strong>Settings → Privacy</strong> and decide on the <strong>"Help improve Claude"</strong> toggle. If it is <em>on</em>, new chats may be used to train future models. For any work-related content, switch it <strong>off</strong>. (Team and Enterprise accounts are under commercial terms and work differently — ask your admin.)</li>
+    <li><strong>Tell Claude who you are.</strong> Open <strong>Settings</strong> and find <strong>"Instructions for Claude"</strong> (personal preferences that apply to every conversation). Paste and adapt the text below.</li>
+    <li><strong>Connect your apps (optional, later).</strong> Under <strong>Customize → Connectors</strong> you can connect Google Drive, Gmail, Microsoft 365, Slack and others, so Claude can find and read your documents during a task. Do this only for accounts your company allows.</li>
+    <li><strong>Check usage.</strong> <strong>Settings → Usage</strong> shows how much of your plan's limit you've used. Big tasks (that search, run code, or create files) use more than quick questions.</li>
+  </ol>
+
+  <div class="prompt"><div class="ph"><span>Template: "Instructions for Claude" — adapt and paste into Settings</span><button class="copy">Copy</button></div><pre>About me: Senior finance executive with 20+ years in international Oil & Gas (upstream, downstream and trading). Experience: planning & budgeting, controlling & accounting, treasury & structured finance, GRA, M&A, and setting up new ventures (finance, contracts & procurement, IT, HR, admin). Worked in Russia, Federal Iraq (Dubai office) and Oman. I lead large multicultural teams.
+
+How to answer me:
+- Be concise and structured. Lead with the conclusion, then the reasoning.
+- Use finance and O&G terminology freely; don't explain basics unless I ask.
+- Show all calculations and assumptions explicitly so I can check them.
+- State clearly when you are unsure, when data may be outdated, or when you are making an assumption.
+- Currencies: say which currency and whether figures are nominal or real.
+- When I ask for a document, use a professional corporate tone suitable for a CFO / Board audience.
+- Default language: English. If I write in Russian, answer in Russian.</pre></div>
+
+  <div class="check" data-group="setup">
+    <label><input type="checkbox" data-id="s1"><span>Account created and plan chosen</span></label>
+    <label><input type="checkbox" data-id="s2"><span>Desktop app installed and signed in</span></label>
+    <label><input type="checkbox" data-id="s3"><span>Privacy setting "Help improve Claude" reviewed</span></label>
+    <label><input type="checkbox" data-id="s4"><span>"Instructions for Claude" filled in</span></label>
+    <label><input type="checkbox" data-id="s5"><span>First test question asked</span></label>
+  </div>
+</section>
+
+<!-- 3 CHAT -->
+<section id="chat">
+  <h2><span class="num">3</span> Chat — asking, thinking, drafting</h2>
+  <p class="lead">Chat is where you start. Type a message, press <kbd>Enter</kbd>, read the answer, and continue the conversation. Claude remembers everything said <em>within</em> the same conversation.</p>
+
+  <h3>Your first conversation — step by step</h3>
+  <ol class="steps">
+    <li>Open Claude (web or desktop). Click <strong>New chat</strong> (top of the left sidebar).</li>
+    <li>Type your request in the message box at the bottom. Use <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line without sending.</li>
+    <li>Press <kbd>Enter</kbd>. Read the answer.</li>
+    <li>Refine: <em>"Shorter"</em>, <em>"Make it more formal"</em>, <em>"Put this in a table"</em>, <em>"What are you assuming here?"</em> — Claude adjusts. You don't need to re-explain.</li>
+    <li>Start a <strong>new chat for a new topic</strong>. Long, mixed conversations get slower and less accurate.</li>
+  </ol>
+
+  <div class="prompt"><div class="ph"><span>Try this first</span><button class="copy">Copy</button></div><pre>I'm a finance executive in Oil & Gas. Explain in 6 bullet points the main differences between a Production Sharing Agreement and a Technical Service Contract, from the point of view of the contractor's cash flows and revenue recognition. Then give one example of a typical risk in each.</pre></div>
+
+  <h3>Attaching files</h3>
+  <p>Click the <strong>"+"</strong> (or paperclip) next to the message box, or drag files into the window. Claude reads PDF, Word, Excel, CSV, PowerPoint, images and screenshots.</p>
+  <div class="prompt"><div class="ph"><span>Example: budget variance file</span><button class="copy">Copy</button></div><pre>Attached is our Q3 opex budget vs actual by cost centre (Excel).
+1. Identify the 5 largest variances in absolute terms and in %.
+2. For each, suggest 2–3 likely drivers I should ask the cost-centre owner about.
+3. Draft a short variance commentary (max 150 words) suitable for the monthly management report.
+Show your numbers in a table and tell me which sheet/columns you used.</pre></div>
+
+  <h3>Key chat features</h3>
+  <div class="grid">
+    <div class="card"><h4>📁 Projects</h4><p>A folder for related work with its own files and standing instructions — e.g. "2027 Budget", "Oman JV set-up". Every chat inside the project automatically knows its files and rules. Create one from <strong>Projects</strong> in the sidebar.</p></div>
+    <div class="card"><h4>🧠 Memory</h4><p>Claude can remember useful facts from your past chats (your role, ongoing projects). You can view, edit or switch it off in Settings. Use <strong>incognito chat</strong> for anything you don't want remembered.</p></div>
+    <div class="card"><h4>🔎 Research</h4><p>For deep, multi-source research, type <code>/deep-research</code> or click <strong>"+"</strong> → <strong>Research</strong>. Claude searches many sources and writes a cited report. In the new experience, ordinary web search happens automatically when useful.</p></div>
+    <div class="card"><h4>📊 Visuals &amp; artifacts</h4><p>Claude can draw charts, diagrams and interactive visuals right in the conversation, and create documents, decks and designs you can edit, export and share by link.</p></div>
+  </div>
+
+  <div class="box tip"><div class="bt">Projects are your best friend</div>Create one Project per area of work. Upload the background documents once (chart of accounts, budget guidelines, JV agreement summary, templates) and write project instructions such as <em>"All figures in USD thousands; fiscal year = calendar year; follow our template in Budget_Template.xlsx"</em>. You'll stop repeating yourself.</div>
+</section>
+
+<!-- 4 PROMPTING -->
+<section id="prompting">
+  <h2><span class="num">4</span> How to ask well — the single most important skill</h2>
+  <p class="lead">The quality of the answer depends mostly on the quality of the brief. Brief Claude like you'd brief a capable new analyst on day one.</p>
+
+  <h3>The 5-part brief: R-C-T-F-C</h3>
+  <div class="tw"><table>
+    <tr><th>Part</th><th>Question to answer</th><th>Example</th></tr>
+    <tr><td><strong>R</strong>ole</td><td>Who should Claude act as?</td><td>"Act as a senior M&amp;A analyst in an upstream company."</td></tr>
+    <tr><td><strong>C</strong>ontext</td><td>What's the situation, who's the audience?</td><td>"We are evaluating a 30% farm-in to an onshore block in Oman. Audience: the Investment Committee."</td></tr>
+    <tr><td><strong>T</strong>ask</td><td>What exactly do you want?</td><td>"List the key commercial and fiscal terms we must diligence."</td></tr>
+    <tr><td><strong>F</strong>ormat</td><td>What should the output look like?</td><td>"A table: term / why it matters / red flags. Max 1 page."</td></tr>
+    <tr><td><strong>C</strong>onstraints</td><td>Rules, limits, what to avoid?</td><td>"Don't invent numbers. Mark assumptions. British English."</td></tr>
+  </table></div>
+
+  <h3>Weak vs strong</h3>
+  <div class="cmp">
+    <div class="bad"><div class="lbl">Weak</div><p>Write an email about the budget delay.</p></div>
+    <div class="good"><div class="lbl">Strong</div><p>Draft an email from me (CFO) to the General Manager and department heads. The 2027 budget submission deadline moves from 15 to 22 December because the corporate price deck is late. Ask heads to keep working on volumes and headcount now. Tone: firm, collegial, short (under 150 words). Two subject-line options.</p></div>
+  </div>
+  <div class="cmp">
+    <div class="bad"><div class="lbl">Weak</div><p>Analyse this file.</p></div>
+    <div class="good"><div class="lbl">Strong</div><p>This is our 13-week cash-flow forecast. Check (1) whether opening balance each week = previous closing, (2) any formula errors or hard-coded numbers, (3) the week with the lowest headroom vs the USD 5m minimum cash covenant. Report findings as a numbered list with cell references.</p></div>
+  </div>
+
+  <h3>Ten habits of good users</h3>
+  <ol>
+    <li><strong>Give examples.</strong> Paste a sample of the format you like: "Write it like this one."</li>
+    <li><strong>Ask for the plan first</strong> on big jobs: "Before you start, outline your approach and wait for my OK."</li>
+    <li><strong>Ask it to ask you:</strong> "Ask me up to 5 clarifying questions before drafting."</li>
+    <li><strong>Iterate, don't restart.</strong> "Good. Now make section 2 sharper and cut 30%."</li>
+    <li><strong>Demand transparency:</strong> "Show the calculation", "Which source?", "What did you assume?"</li>
+    <li><strong>Ask for a critique:</strong> "Now play the sceptical Investment Committee member and attack this proposal."</li>
+    <li><strong>Specify the audience:</strong> Board, GM, auditors, Ministry, JV partner, your team — each needs a different text.</li>
+    <li><strong>Use your own templates.</strong> Upload your company's format; ask Claude to follow it.</li>
+    <li><strong>One topic per chat.</strong> New subject = new chat (or a Project).</li>
+    <li><strong>You own the result.</strong> Check every number before it leaves your desk (see section 8).</li>
+  </ol>
+
+  <div class="prompt"><div class="ph"><span>Universal "meta-prompt" — when you don't know how to start</span><button class="copy">Copy</button></div><pre>I need help with the following: [describe the goal in 1–3 sentences].
+Before doing anything, ask me the questions you need answered to do this really well (max 7, numbered). Then propose a short plan. Wait for my answers before producing the final output.</pre></div>
+</section>
+
+<!-- 5 COWORK -->
+<section id="cowork">
+  <h2><span class="num">5</span> Cowork — handing Claude a whole task</h2>
+  <p class="lead">Cowork is for when you don't want an answer — you want <strong>finished work</strong>. You describe the outcome, Claude plans the steps, uses tools (web, files, code, connected apps), and returns files you can open and edit. It uses the same engine as Claude Code, but with no terminal and no programming.</p>
+
+  <h3>What Cowork can do</h3>
+  <div class="grid">
+    <div class="card"><h4>📑 Finished files</h4><p>Documents, spreadsheets with working formulas, PowerPoint-compatible presentations — ready to download and edit.</p></div>
+    <div class="card"><h4>🗂️ Work with your folders</h4><p>In the desktop app, give Claude access to a folder; it can read, organise and create files there — no manual uploading.</p></div>
+    <div class="card"><h4>🔌 Use connected apps</h4><p>Google Drive, Gmail, Microsoft 365, Slack and more — e.g. "Find last quarter's board deck in my Drive and summarise what changed".</p></div>
+    <div class="card"><h4>🌍 Browse the web</h4><p>Open websites, read pages, click and fill forms — via the browser built into the desktop app or your Chrome (Claude in Chrome).</p></div>
+    <div class="card"><h4>⏰ Scheduled tasks</h4><p>Recurring jobs (e.g. every Monday 8:00) that run in the cloud even when your computer is off.</p></div>
+    <div class="card"><h4>📱 Keeps working</h4><p>Cloud tasks continue if you close your laptop; you can check progress and answer questions from your phone.</p></div>
+  </div>
+
+  <h3>How to start a task — step by step</h3>
+  <ol class="steps">
+    <li><strong>Open the Claude desktop app.</strong> (Web and mobile also work for cloud-only tasks; the desktop app is needed for files on your computer.)</li>
+    <li><strong>Older layout:</strong> select <span class="mode-badge">Cowork</span> in the message box. <strong>New layout:</strong> just type your task — Claude decides by itself.</li>
+    <li><strong>Connect a folder</strong> if the task uses your files. Claude sees <em>no</em> files until you connect a folder; you'll be asked the first time. Tip: create a dedicated working folder, e.g. <code>Documents\Claude_Work\Q4_Close</code>, and copy only the files needed into it.</li>
+    <li><strong>Describe the outcome</strong> — what "done" looks like, the format, the audience. Use the R-C-T-F-C brief.</li>
+    <li><strong>Review the plan.</strong> Claude usually shows its approach first. Correct it now — it's cheaper than fixing the result.</li>
+    <li><strong>Choose the permission setting</strong> (see below), then let it run. You can stop or redirect Claude at any moment.</li>
+    <li><strong>Check the output</strong> files. Open them, test formulas, read the text. Ask for fixes in the same conversation.</li>
+  </ol>
+
+  <h3>Permission settings — how much freedom Claude has</h3>
+  <div class="tw"><table>
+    <tr><th>Setting</th><th>What happens</th><th>When to use</th></tr>
+    <tr><td><strong>Manual</strong></td><td>Claude asks before each action; you click Allow or Deny.</td><td><strong>Recommended while you are learning</strong>, and for anything touching important files, emails or external systems.</td></tr>
+    <tr><td><strong>Auto</strong></td><td>Claude keeps working without asking at each step; automated safety checks screen actions first (they can still miss things).</td><td>Routine tasks on copies of files, once you trust the workflow.</td></tr>
+  </table></div>
+  <p>You can also set each connected app tool to <strong>"Always ask"</strong> — useful for anything that sends emails or messages. By default Claude asks before permanently deleting files (this protection does not cover "computer use", where Claude clicks on your screen).</p>
+  <div class="box danger"><div class="bt">Golden rule</div>Never point Cowork at your only copy of important files. Work in a folder of <strong>copies</strong>. And never let it send emails or messages on your behalf without reviewing them first.</div>
+
+  <h3>Ready-to-use Cowork tasks for finance</h3>
+  <div class="prompt"><div class="ph"><span>Monthly close pack</span><button class="copy">Copy</button></div><pre>In the folder I connected there are: trial balance for October (TB_Oct.xlsx), budget (Budget_2026.xlsx) and last month's management report (MR_Sep.pptx).
+Produce:
+1. An Excel file "Variance_Oct.xlsx" with actual vs budget vs prior month by P&L line, with working formulas (no hard-coded results) and a column for % variance. Flag variances > 10% and > USD 100k.
+2. A 6-slide deck following the style of MR_Sep.pptx: headline KPIs, P&L bridge, opex by department, capex status, cash position, issues & actions.
+Before you build, list your assumptions about account mapping and wait for my confirmation.</pre></div>
+
+  <div class="prompt"><div class="ph"><span>Contracts review across many PDFs</span><button class="copy">Copy</button></div><pre>The connected folder contains 25 service contracts (PDF). Build an Excel register with one row per contract: counterparty, scope, start/end date, value and currency, payment terms, price escalation clause, termination for convenience (Y/N + notice period), liability cap, governing law, and any local-content obligations. Add a column "Red flags" with anything unusual. Put the page reference for each field in a separate column so I can verify.</pre></div>
+
+  <div class="prompt"><div class="ph"><span>Research briefing (background task)</span><button class="copy">Copy</button></div><pre>Research the current fiscal and contractual framework for upstream oil investments in Oman (EPSA terms, cost recovery, profit oil split mechanics, royalties/taxes, recent licensing rounds). Write a 3-page briefing for an Investment Committee with a summary table and a list of sources with dates. Mark anything you could not verify. I'll check back later.</pre></div>
+
+  <h3>Scheduled tasks</h3>
+  <p>Type <code>/schedule</code> in a task, or use <strong>Scheduled</strong> in the sidebar. Example:</p>
+  <div class="prompt"><div class="ph"><span>Weekly market brief — every Monday 07:30</span><button class="copy">Copy</button></div><pre>Every Monday at 07:30 Dubai time: summarise last week's moves in Brent, Dubai/Oman crude, Urals differential, USD/RUB, USD/IQD and USD/OMR; list major OPEC+ and regional O&G news (Iraq, Kurdistan, Oman, UAE) with links; and end with 3 points relevant to a company's cash and budget planning. Max 1 page.</pre></div>
+
+  <h3>Projects, folder and global instructions</h3>
+  <ul>
+    <li><strong>Projects</strong> group related tasks with their own files, instructions and memory.</li>
+    <li><strong>Folder instructions</strong> add context for a specific local folder (e.g. "This folder is the Oman JV budget; partner share 40%").</li>
+    <li><strong>Global instructions</strong> apply to every session — in the new layout these are part of <strong>Instructions for Claude</strong> in Settings.</li>
+  </ul>
+</section>
+
+<!-- 6 CODE -->
+<section id="code">
+  <h2><span class="num">6</span> Claude Code — building your own tools (no programming background needed)</h2>
+  <p class="lead">Claude Code is Claude working as a software developer: it reads a project folder, writes and edits files, runs commands, and checks its own work. For a finance leader, it's how you get <strong>reusable tools</strong> — a script that consolidates 30 entity files every month, a small dashboard, a data-cleaning routine — without hiring a developer.</p>
+
+  <div class="box note"><div class="bt">Do you need it?</div>Start with Chat and Cowork. Move to Claude Code when you notice you're asking for the <strong>same processing every month</strong> and want a tool that does it in one click, or when you want an interactive dashboard or a small internal app.</div>
+
+  <h3>Where to run Claude Code</h3>
+  <div class="tw"><table>
+    <tr><th>Surface</th><th>Difficulty</th><th>How to open</th></tr>
+    <tr><td><strong>Desktop app — "Code" tab</strong></td><td>⭐ Easiest — recommended</td><td>Open the Claude desktop app → click the <strong>Code</strong> tab. Claude Code is built in; nothing else to install. Paid plan required.</td></tr>
+    <tr><td>Web</td><td>⭐ Easy</td><td><a href="https://claude.ai/code" target="_blank">claude.ai/code</a> — runs in the cloud; good for code stored on GitHub.</td></tr>
+    <tr><td>VS Code / JetBrains</td><td>⭐⭐ Medium</td><td>Install the "Claude Code" extension in your code editor.</td></tr>
+    <tr><td>Terminal (command line)</td><td>⭐⭐⭐ Most powerful</td><td>Install with one command (below), then type <code>claude</code>.</td></tr>
+  </table></div>
+
+  <h3>Option A — first session in the desktop app (recommended)</h3>
+  <ol class="steps">
+    <li>Create a new empty folder, e.g. <code>Documents\Claude_Tools\Consolidation</code>. Copy in 2–3 <strong>sample</strong> input files (anonymised if possible).</li>
+    <li>Open the Claude desktop app → <strong>Code</strong> tab → choose that folder as the project.</li>
+    <li>Use the mode selector under the prompt box to pick <strong>Plan</strong> mode for the first request — Claude will propose before changing anything.</li>
+    <li>Type your request (see examples below). Read the plan. Reply "Go ahead" or correct it.</li>
+    <li>Switch to <strong>Manual</strong> mode (Claude asks before each edit/command) and approve the steps. Claude creates the files and runs them.</li>
+    <li>Test the result on your sample files. Ask for fixes in plain English: "The totals don't match the TB for entity 3 — find out why."</li>
+    <li>Ask: <em>"Write a README.txt explaining in simple terms how I run this tool each month."</em></li>
+  </ol>
+
+  <h3>Option B — the terminal (when you're ready)</h3>
+  <p>Open a terminal (Mac: Terminal app; Windows: PowerShell) and paste the install command for your system:</p>
+  <div class="prompt"><div class="ph"><span>macOS / Linux</span><button class="copy">Copy</button></div><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+  <div class="prompt"><div class="ph"><span>Windows PowerShell (prompt shows "PS C:\")</span><button class="copy">Copy</button></div><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+  <p>The installer shows no progress while downloading — wait. Then open a <strong>new</strong> terminal window and check it works:</p>
+  <div class="prompt"><div class="ph"><span>Check installation</span><button class="copy">Copy</button></div><pre>claude --version</pre></div>
+  <p>Go to your project folder and start Claude Code. The first time, it opens your browser to log in with your Claude account:</p>
+  <div class="prompt"><div class="ph"><span>Start a session (replace the path with yours)</span><button class="copy">Copy</button></div><pre>cd "C:\Users\YourName\Documents\Claude_Tools\Consolidation"
+claude</pre></div>
+  <p style="font-size:14px;color:var(--muted)">On Windows, installing <a href="https://git-scm.com/downloads/win" target="_blank">Git for Windows</a> is recommended. If <code>claude</code> is "not recognized", see the official troubleshooting page linked in the FAQ.</p>
+
+  <h3>Essential commands</h3>
+  <div class="tw"><table>
+    <tr><th>Command</th><th>Where</th><th>What it does</th></tr>
+    <tr><td><code>claude</code></td><td>Terminal</td><td>Start a session in the current folder</td></tr>
+    <tr><td><code>claude -c</code></td><td>Terminal</td><td>Continue the last conversation in this folder</td></tr>
+    <tr><td><code>claude -r</code></td><td>Terminal</td><td>Pick a previous conversation to resume</td></tr>
+    <tr><td><code>/help</code></td><td>Inside Claude Code</td><td>Show available commands</td></tr>
+    <tr><td><code>/clear</code></td><td>Inside Claude Code</td><td>Clear the conversation (start fresh, same folder)</td></tr>
+    <tr><td><code>/exit</code> or <kbd>Ctrl</kbd>+<kbd>D</kbd> twice</td><td>Inside Claude Code</td><td>Quit</td></tr>
+    <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Inside Claude Code</td><td>Switch permission mode</td></tr>
+    <tr><td><kbd>/</kbd></td><td>Inside Claude Code</td><td>See all commands and skills</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Inside Claude Code</td><td>Interrupt Claude if it's going the wrong way</td></tr>
+  </table></div>
+
+  <h3>Permission modes</h3>
+  <div class="tw"><table>
+    <tr><th>Mode</th><th>What Claude may do without asking</th><th>Use it for</th></tr>
+    <tr><td><strong>Manual</strong></td><td>Only read files. Asks before every edit or command.</td><td>Default while learning</td></tr>
+    <tr><td><strong>Plan</strong></td><td>Reads and explores; proposes changes but edits nothing until you approve the plan.</td><td>Start of every new piece of work</td></tr>
+    <tr><td><strong>Accept edits</strong></td><td>Edits files in the project folder freely; still asks for other commands.</td><td>When you trust the plan</td></tr>
+    <tr><td><strong>Auto</strong></td><td>Almost everything, with a separate safety model reviewing actions.</td><td>Experienced users only</td></tr>
+  </table></div>
+
+  <h3>CLAUDE.md — the project's "standing instructions"</h3>
+  <p><code>CLAUDE.md</code> is a simple text file in the project folder that Claude Code reads at the start of every session. Put your rules there once. You can ask Claude to create it: <em>"Create a CLAUDE.md with these rules: …"</em></p>
+  <div class="prompt"><div class="ph"><span>Example CLAUDE.md for a finance tool</span><button class="copy">Copy</button></div><pre># Project: Monthly entity consolidation
+
+## Purpose
+Consolidate monthly trial balances of 6 entities (RU, IQ, AE, OM ...) into one group P&L and BS in USD.
+
+## Rules
+- Never modify files in /input. Write results only to /output.
+- FX rates come from /input/fx_rates.xlsx (monthly average for P&L, closing for BS).
+- Amounts in USD thousands, rounded at presentation only.
+- Every output must include a check sheet: sum of entities = consolidated, BS balances.
+- If an account is not in mapping.xlsx, stop and list it — do not guess.
+- Explain changes to me in plain, non-technical English.</pre></div>
+
+  <h3>Starter projects for a finance leader</h3>
+  <div class="prompt"><div class="ph"><span>1. Consolidation tool</span><button class="copy">Copy</button></div><pre>I'm not a programmer. In the /input folder are monthly trial balances for 4 entities in different formats, plus mapping.xlsx (local account → group account) and fx_rates.xlsx.
+Build me a simple tool that I can run every month to produce /output/Consolidated_[month].xlsx with: mapped P&L and balance sheet per entity in local currency and USD, consolidated totals, and a "Checks" sheet.
+First explain your plan in plain English and tell me what I will need to install, if anything. Make running it as simple as double-clicking a file.</pre></div>
+  <div class="prompt"><div class="ph"><span>2. Interactive cash dashboard</span><button class="copy">Copy</button></div><pre>Using cash_forecast.xlsx (13-week forecast by entity and bank), build a single-file HTML dashboard I can open in a browser: total liquidity over time vs a minimum cash line, breakdown by entity and currency, and a table of weeks where headroom is below USD 5m. Include a short "how to update" note.</pre></div>
+  <div class="prompt"><div class="ph"><span>3. Data-quality checker</span><button class="copy">Copy</button></div><pre>Write a tool that checks our monthly AP ledger export (AP_export.csv) for: duplicate invoices (same vendor + amount + date within 5 days), missing PO numbers, invoices posted to closed cost centres (list in cost_centres.xlsx), and round-sum payments above USD 50k. Output an Excel exceptions report with one tab per check.</pre></div>
+</section>
+
+<!-- 7 USE CASES -->
+<section id="usecases">
+  <h2><span class="num">7</span> Use cases mapped to your experience</h2>
+  <p class="lead">Prompts below are ready to copy. Replace text in [brackets]. Most work in Chat; those marked <span class="mode-badge">Task</span> are best as Cowork tasks with files; <span class="mode-badge">Code</span> means a reusable tool via Claude Code.</p>
+
+  <details open><summary>📈 Planning, budgeting &amp; long-range planning</summary><div>
+    <div class="prompt"><div class="ph"><span>Budget instructions pack <span class="mode-badge">Task</span></span><button class="copy">Copy</button></div><pre>Draft the 2027 budget instructions for department heads of an upstream operating company: timetable (Gantt-style table), macro assumptions to use (leave placeholders for price deck and FX), templates required per department, headcount rules, capex justification criteria, and a one-page "common mistakes" annex. Output as a Word-style document.</pre></div>
+    <div class="prompt"><div class="ph"><span>Challenge a budget submission</span><button class="copy">Copy</button></div><pre>Here is the [Drilling / Maintenance] department's 2027 opex submission vs 2026 forecast. Act as a demanding controller: list the 10 questions I should ask the department head, ranked by financial impact, and identify any line that looks like padding or double-counting.</pre></div>
+    <div class="prompt"><div class="ph"><span>Scenario logic</span><button class="copy">Copy</button></div><pre>Design a scenario framework (base / low / high) for a 5-year business plan of a mid-size upstream company with assets in Iraq and Oman. Which drivers should flex (oil price, OPEC+ quota, cost recovery timing, FX, payment delays from the state), how they interact, and how to present results to the Board in 2 slides.</pre></div>
+  </div></details>
+
+  <details><summary>🧮 Controlling &amp; accounting</summary><div>
+    <div class="prompt"><div class="ph"><span>Explain an accounting treatment</span><button class="copy">Copy</button></div><pre>Explain under IFRS how a contractor in a service contract with a state oil company should account for cost recovery receivables that are paid in crude oil (entitlement barrels) with significant delays. Cover recognition, measurement, impairment (IFRS 9 ECL), and disclosure. Flag judgement areas auditors usually challenge.</pre></div>
+    <div class="prompt"><div class="ph"><span>Close checklist <span class="mode-badge">Task</span></span><button class="copy">Copy</button></div><pre>Build an Excel month-end close checklist for a company with entities in Russia, UAE and Oman: tasks, owner role, day (D-3 … D+7), dependency, evidence required, and status column with drop-downs. Include intercompany reconciliation and FX revaluation steps.</pre></div>
+  </div></details>
+
+  <details><summary>🏦 Treasury &amp; structured finance</summary><div>
+    <div class="prompt"><div class="ph"><span>Financing options memo</span><button class="copy">Copy</button></div><pre>We need USD [150]m to fund a field development in [Oman]. Compare RBL (reserve-based lending), project finance, ECA-backed facility, prepayment / offtake financing with a trader, and shareholder loans: typical tenor, pricing drivers, security package, covenants, time to close, and fit for our situation. One-page memo plus comparison table.</pre></div>
+    <div class="prompt"><div class="ph"><span>Covenant tracker <span class="mode-badge">Code</span></span><button class="copy">Copy</button></div><pre>Build a small tool that reads our quarterly financials (financials_Qx.xlsx) and calculates the covenants in covenants.txt (Net debt/EBITDAX, interest cover, minimum liquidity), shows headroom vs threshold, and produces a traffic-light summary for the CFO.</pre></div>
+    <div class="prompt"><div class="ph"><span>Bank / lender communication</span><button class="copy">Copy</button></div><pre>Draft a professional letter to our lending syndicate explaining a 6-week delay in the field's first oil due to [reason], our mitigation plan, and the impact on the next borrowing base redetermination. Tone: transparent, confident, no over-promising.</pre></div>
+  </div></details>
+
+  <details><summary>🤝 M&amp;A and business development</summary><div>
+    <div class="prompt"><div class="ph"><span>Due-diligence request list</span><button class="copy">Copy</button></div><pre>Create a financial, tax and commercial due-diligence request list for acquiring a [40]% stake in a producing onshore block in [Kurdistan / Federal Iraq / Oman] from an international partner. Group by workstream, prioritise (critical / important / nice-to-have) and add, for each, why it matters for valuation.</pre></div>
+    <div class="prompt"><div class="ph"><span>Teaser / CIM summary <span class="mode-badge">Task</span></span><button class="copy">Copy</button></div><pre>Read the attached information memorandum. Produce a 2-page screening note: asset overview, reserves and production profile, fiscal terms, key value drivers, top 5 risks, questions for the seller, and an initial view of what we would need to believe for the deal to work. Cite page numbers.</pre></div>
+    <div class="prompt"><div class="ph"><span>Red-team the deal</span><button class="copy">Copy</button></div><pre>Here is our Investment Committee paper for [project]. Act as the most sceptical IC member. List the 10 strongest objections, each with the evidence that would resolve it.</pre></div>
+  </div></details>
+
+  <details><summary>🏗️ Setting up new ventures (finance, CP, IT, HR, Admin)</summary><div>
+    <div class="prompt"><div class="ph"><span>100-day set-up plan <span class="mode-badge">Task</span></span><button class="copy">Copy</button></div><pre>We are setting up a new operating branch in [Oman] for an upstream JV. Build a 100-day set-up plan covering legal entity & registrations, bank accounts and signatories, ERP/chart of accounts, delegation of authority matrix, procurement policy and vendor onboarding, IT (email, security, licences), HR (organisation design, local hiring/nationalisation requirements, payroll), and admin (office, visas, insurance). Excel workplan with owners, dates, dependencies; plus a 1-page summary for the GM. Mark country-specific items I must verify with local advisers.</pre></div>
+    <div class="prompt"><div class="ph"><span>Delegation of Authority matrix</span><button class="copy">Copy</button></div><pre>Draft a Delegation of Authority matrix for a new JV company: transaction types (capex, opex POs, contracts, payments, hiring, write-offs, bank) vs approval levels (Department Head, Finance Manager, CFO, GM, Board, Operating Committee). Propose USD thresholds typical for a company with USD [300]m annual budget, and list where JV partner approval is usually required.</pre></div>
+    <div class="prompt"><div class="ph"><span>Business operating model (BOM)</span><button class="copy">Copy</button></div><pre>Describe a target business operating model for a regional finance function serving 4 countries (Russia, Iraq, UAE, Oman): what stays local vs regional hub vs shared service, key processes, systems, roles and headcount drivers, and governance. Then list the main risks of the transition and how to mitigate them.</pre></div>
+  </div></details>
+
+  <details><summary>👥 Leading people &amp; reorganisations</summary><div>
+    <div class="prompt"><div class="ph"><span>Reorg communication</span><button class="copy">Copy</button></div><pre>Help me plan communication for a finance function reorganisation affecting 60 people in Dubai, Baghdad and Muscat. Give a sequence (who hears what, when, in which format), key messages, a Q&A for managers with the 15 hardest questions, and cultural sensitivities for each location.</pre></div>
+    <div class="prompt"><div class="ph"><span>Difficult conversation rehearsal</span><button class="copy">Copy</button></div><pre>Role-play: you are a long-serving finance manager whose role is being merged into a regional hub. I am the CFO telling you. React realistically. After 6 exchanges, step out of the role and give me feedback on what I did well and what to improve.</pre></div>
+    <div class="prompt"><div class="ph"><span>Performance feedback</span><button class="copy">Copy</button></div><pre>Turn my rough notes below into balanced, specific year-end feedback for a team member: strengths, development areas, 3 concrete goals for next year. Tone: direct but supportive. Notes: [paste]</pre></div>
+  </div></details>
+
+  <details><summary>🌍 Regional &amp; language work</summary><div>
+    <div class="prompt"><div class="ph"><span>Translation with terminology control</span><button class="copy">Copy</button></div><pre>Translate the attached Russian-language board memo into English for an international JV partner. Keep financial terms consistent (e.g. "себестоимость" → "cost of production", "капвложения" → "capital expenditure"). Produce a glossary table of the terms you used at the end.</pre></div>
+    <div class="prompt"><div class="ph"><span>Preparing for a meeting with a state partner</span><button class="copy">Copy</button></div><pre>I have a meeting with representatives of a state oil company's finance department about overdue cost-recovery payments. Help me prepare: objectives, our key facts, likely positions of the other side, 3 options for a compromise, and etiquette / communication tips appropriate for the region.</pre></div>
+  </div></details>
+
+  <details><summary>✍️ Everyday executive productivity</summary><div>
+    <ul>
+      <li>"Summarise this 80-page report in 1 page for a GM who has 5 minutes."</li>
+      <li>"Turn these meeting notes into minutes with decisions, actions, owners and deadlines."</li>
+      <li>"Rewrite this email so it's half the length and clearer. Keep my tone."</li>
+      <li>"Make an Excel formula that returns the latest non-empty value in each row." (and ask it to explain the formula)</li>
+      <li>"Prepare me for an interview for a CFO role at an energy company: likely questions and strong answers based on my CV (attached)."</li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- 8 SAFETY -->
+<section id="safety">
+  <h2><span class="num">8</span> Confidentiality &amp; accuracy — the non-negotiables</h2>
+  <p class="lead">Claude is a powerful tool, not an authority. In finance, one wrong number or one leaked document costs more than all the time saved.</p>
+
+  <h3>Confidentiality</h3>
+  <div class="grid">
+    <div class="card"><h4>🏢 Company rules first</h4><p>Check your employer's AI policy. Use a company Team/Enterprise account for company work, never a personal one, unless explicitly permitted.</p></div>
+    <div class="card"><h4>🔒 Training toggle</h4><p>On personal plans, turn off <strong>Settings → Privacy → "Help improve Claude"</strong> for any professional use.</p></div>
+    <div class="card"><h4>✂️ Minimise &amp; anonymise</h4><p>Remove names, bank details, personal data and deal code names where you can. Use "Company A / Field X". Never paste passwords or account numbers.</p></div>
+    <div class="card"><h4>📂 Limit folder access</h4><p>Connect only a dedicated working folder with copies — not your whole Documents or a shared drive.</p></div>
+  </div>
+  <div class="box warn"><div class="bt">Inside-information &amp; deal secrecy</div>Material non-public information (M&amp;A targets, unpublished results, price-sensitive negotiations) should only go into Claude under your company's approved setup and policy. When in doubt, anonymise or don't.</div>
+
+  <h3>Accuracy — "trust, but verify"</h3>
+  <ul>
+    <li><strong>Claude can be confidently wrong</strong> ("hallucinate") — especially with specific figures, laws, tax rates, dates and citations.</li>
+    <li><strong>Always check numbers</strong> against the source: tie totals back, recalculate key figures, open formulas.</li>
+    <li><strong>Ask for sources and page references</strong>, then open them. For laws, tax and fiscal terms in Iraq/Oman/Russia, confirm with local advisers.</li>
+    <li><strong>Ask it to check itself:</strong> "Re-check every number in your answer against the file and list any discrepancy."</li>
+    <li><strong>Watch for stale information:</strong> ask "As of what date is this true?" for anything regulatory or market-related.</li>
+  </ul>
+
+  <h3>Agent safety (Cowork &amp; Claude Code)</h3>
+  <ul>
+    <li>Start in <strong>Manual</strong> / <strong>Plan</strong> mode. Move to Auto only for routine work on copies.</li>
+    <li>Review every email, message or external action before it goes out.</li>
+    <li>Be cautious when Claude reads untrusted web pages or documents — hidden text can try to give it instructions ("prompt injection"). Claude is trained to resist, but stay alert for strange behaviour and stop the task if needed.</li>
+    <li>You can delete a task at any time; it's removed from history immediately.</li>
+  </ul>
+</section>
+
+<!-- 9 PLAN -->
+<section id="plan">
+  <h2><span class="num">9</span> 30-day learning plan</h2>
+  <p class="lead">15–30 minutes a day, on real work. Tick the boxes — progress is saved in this browser.</p>
+
+  <h3>Week 1 — Chat confidence</h3>
+  <div class="check" data-group="w1">
+    <label><input type="checkbox" data-id="w1a"><span>Complete the set-up checklist (section 2)</span></label>
+    <label><input type="checkbox" data-id="w1b"><span>Ask 3 work questions using the R-C-T-F-C brief</span></label>
+    <label><input type="checkbox" data-id="w1c"><span>Rewrite one real email and one real memo with Claude</span></label>
+    <label><input type="checkbox" data-id="w1d"><span>Upload one Excel file and ask for analysis + check the numbers yourself</span></label>
+    <label><input type="checkbox" data-id="w1e"><span>Ask Claude to critique one of your own documents</span></label>
+  </div>
+
+  <h3>Week 2 — Projects &amp; files</h3>
+  <div class="check" data-group="w2">
+    <label><input type="checkbox" data-id="w2a"><span>Create your first Project with background files and instructions</span></label>
+    <label><input type="checkbox" data-id="w2b"><span>Run one deep research (/deep-research) on a topic you know well — judge its quality</span></label>
+    <label><input type="checkbox" data-id="w2c"><span>Have Claude create a document and a short deck; edit and export them</span></label>
+    <label><input type="checkbox" data-id="w2d"><span>Build a personal prompt library (save your 5 best prompts)</span></label>
+  </div>
+
+  <h3>Week 3 — Hand over tasks (Cowork)</h3>
+  <div class="check" data-group="w3">
+    <label><input type="checkbox" data-id="w3a"><span>Create a working folder with copies of files and connect it</span></label>
+    <label><input type="checkbox" data-id="w3b"><span>Run one multi-file task in Manual mode (e.g. contract register)</span></label>
+    <label><input type="checkbox" data-id="w3c"><span>Produce an Excel with working formulas and audit it</span></label>
+    <label><input type="checkbox" data-id="w3d"><span>Set up one scheduled task (e.g. weekly market brief)</span></label>
+  </div>
+
+  <h3>Week 4 — Build a tool (Claude Code)</h3>
+  <div class="check" data-group="w4">
+    <label><input type="checkbox" data-id="w4a"><span>Open the Code tab in the desktop app on a test folder</span></label>
+    <label><input type="checkbox" data-id="w4b"><span>Use Plan mode to design a small tool (e.g. data-quality checker)</span></label>
+    <label><input type="checkbox" data-id="w4c"><span>Create a CLAUDE.md with your rules</span></label>
+    <label><input type="checkbox" data-id="w4d"><span>Run the tool on sample data, fix one issue, get a README</span></label>
+    <label><input type="checkbox" data-id="w4e"><span>Teach one colleague what you learned</span></label>
+  </div>
+</section>
+
+<!-- 10 FAQ -->
+<section id="faq">
+  <h2><span class="num">10</span> FAQ &amp; troubleshooting</h2>
+  <details><summary>I don't see "Cowork" anywhere.</summary><div>You probably have the new unified experience — just type the task in the normal message box. Otherwise: Cowork needs a paid plan, and on Team/Enterprise your admin may need to enable it. Update the desktop app to the latest version.</div></details>
+  <details><summary>Claude can't see my files.</summary><div>In Chat, attach them with "+". For tasks, you must connect a folder in the desktop app — Claude sees nothing until you do. Tasks using local files need the desktop app to stay open.</div></details>
+  <details><summary>I hit a usage limit.</summary><div>Limits depend on your plan; agentic tasks (searching, running code, creating files) use more. Check Settings → Usage. Use a lighter model for simple questions, start new chats instead of very long ones, or upgrade.</div></details>
+  <details><summary>The answer is wrong or made up.</summary><div>Tell Claude exactly what's wrong and ask it to re-check against the source. Provide the source document instead of relying on its general knowledge. Ask for page references. For important figures, always verify yourself.</div></details>
+  <details><summary>The answer is too long / too generic.</summary><div>Specify length ("max 150 words", "1 page"), audience and format. Give an example of what you like. Add a line in "Instructions for Claude": "Be concise, lead with the conclusion."</div></details>
+  <details><summary>"claude" is not recognized in the terminal.</summary><div>Open a <strong>new</strong> terminal window after installing. If it still fails, follow the official guide: <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank">Troubleshoot installation</a>. Or simply use the <strong>Code</strong> tab in the desktop app — no install needed.</div></details>
+  <details><summary>Claude Code wants to run a command I don't understand.</summary><div>Choose "No" and ask: "Explain in plain English what this command does and why you need it." Approve only when you're comfortable.</div></details>
+  <details><summary>Can Claude open or edit my Excel directly?</summary><div>Yes: attach the file in Chat, or connect its folder for a task. Claude can create new Excel files with working formulas. Always keep the original and ask Claude to write results to a new file.</div></details>
+  <details><summary>Can I write in Russian?</summary><div>Yes. Claude works well in Russian and Arabic. You can even ask in Russian and request the output in English.</div></details>
+  <details><summary>Where do I learn more?</summary><div>
+    <ul>
+      <li>Help centre: <a href="https://support.claude.com" target="_blank">support.claude.com</a></li>
+      <li>Get started with Cowork: <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank">support article</a></li>
+      <li>Chat + Cowork unified: <a href="https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude" target="_blank">support article</a></li>
+      <li>Claude Code docs: <a href="https://code.claude.com/docs/en/overview" target="_blank">code.claude.com/docs</a> and the <a href="https://code.claude.com/docs/en/quickstart" target="_blank">Quickstart</a></li>
+      <li>Free courses: <a href="https://academy.claude.com" target="_blank">Claude Academy</a> (incl. "Claude Code 101")</li>
+      <li>Privacy settings: <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-setting" target="_blank">privacy.claude.com</a></li>
+    </ul>
+  </div></details>
+</section>
+
+<!-- 11 GLOSSARY -->
+<section id="glossary">
+  <h2><span class="num">11</span> Glossary</h2>
+  <div class="tw"><table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Prompt</td><td>Your request / instruction to Claude.</td></tr>
+    <tr><td>Model</td><td>The AI "engine" (Fable, Opus, Sonnet, Haiku). Stronger = smarter but uses more of your limit.</td></tr>
+    <tr><td>Context</td><td>Everything Claude can "see" in the current conversation: your messages, files, project documents.</td></tr>
+    <tr><td>Hallucination</td><td>A confident but wrong or invented answer. Why you always verify.</td></tr>
+    <tr><td>Agent / agentic</td><td>Claude working on its own through several steps (searching, reading, building files) rather than answering once.</td></tr>
+    <tr><td>Project</td><td>A workspace with its own files, instructions and memory for a topic.</td></tr>
+    <tr><td>Artifact</td><td>A document, deck, design, chart or small app Claude creates that you can edit, share by link, or export.</td></tr>
+    <tr><td>Connector</td><td>A link to another app (Drive, Gmail, Microsoft 365, Slack…) so Claude can use it during tasks.</td></tr>
+    <tr><td>Skill</td><td>A saved "how-to" that teaches Claude to do a task your way (e.g. your report format).</td></tr>
+    <tr><td>Plugin</td><td>A bundle of skills and connectors for a role or team.</td></tr>
+    <tr><td>MCP</td><td>Model Context Protocol — the open standard behind connectors.</td></tr>
+    <tr><td>Terminal / CLI</td><td>The text window where you type commands (Terminal on Mac, PowerShell on Windows).</td></tr>
+    <tr><td>CLAUDE.md</td><td>A text file of standing rules that Claude Code reads at the start of each session.</td></tr>
+    <tr><td>Permission mode</td><td>How much Claude may do without asking you (Manual, Plan, Accept edits, Auto).</td></tr>
+    <tr><td>Prompt injection</td><td>Hidden instructions in a web page or file that try to manipulate the AI.</td></tr>
+  </table></div>
+</section>
+
+<!-- 12 CHEAT SHEET -->
+<section id="cheatsheet">
+  <h2><span class="num">12</span> One-page cheat sheet</h2>
+  <div class="grid">
+    <div class="card"><h4>Which mode?</h4><p><strong>Question / draft / explain</strong> → Chat<br><strong>Finished file from many inputs</strong> → Cowork task<br><strong>Same processing every month / a tool</strong> → Claude Code</p></div>
+    <div class="card"><h4>The brief</h4><p><strong>R</strong>ole · <strong>C</strong>ontext · <strong>T</strong>ask · <strong>F</strong>ormat · <strong>C</strong>onstraints<br>+ "Ask me questions first" for big jobs</p></div>
+    <div class="card"><h4>Magic follow-ups</h4><p>"Show your calculation." · "What did you assume?" · "Shorter." · "Table, please." · "Attack this as a sceptic." · "Re-check every number."</p></div>
+    <div class="card"><h4>Safety</h4><p>Company account for company data · Training toggle off · Anonymise · Folder of copies · Manual mode first · Verify every number</p></div>
+    <div class="card"><h4>Claude Code basics</h4><p><code>claude</code> start · <code>claude -c</code> continue · <code>/help</code> · <code>/clear</code> · <kbd>Shift</kbd>+<kbd>Tab</kbd> mode · <kbd>Esc</kbd> stop</p></div>
+    <div class="card"><h4>Where things are</h4><p>Privacy → Settings → Privacy · Preferences → "Instructions for Claude" · Apps → Customize → Connectors · Limits → Settings → Usage · Schedule → <code>/schedule</code></p></div>
+  </div>
+</section>
+
+<footer>
+  Prepared November 2026. Product details checked against Anthropic's official help centre, Claude Code documentation and pricing page; features roll out gradually and may differ by plan, region and app version. This guide is educational and does not replace your company's IT, legal or data-protection policies.
+  <br><a href="#top">↑ Back to top</a>
+</footer>
+</main>
+
+<script>
+// Copy buttons
+document.querySelectorAll('.prompt').forEach(function(p){
+  var btn=p.querySelector('.copy'); var pre=p.querySelector('pre');
+  if(!btn||!pre) return;
+  btn.addEventListener('click',function(){
+    var t=pre.innerText;
+    var done=function(){btn.textContent='Copied ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('ok')},1600)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t);done()})}else{fallback(t);done()}
+  });
+});
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+
+// Checklists with progress (storage wrapped in try/catch)
+var KEY='claudeManualProgress_v1', state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+var boxes=document.querySelectorAll('.check input[type=checkbox]');
+function refresh(){
+  var n=0; boxes.forEach(function(b){ if(b.checked) n++; b.parentElement.classList.toggle('done',b.checked)});
+  document.getElementById('pbar').style.width=(boxes.length? (100*n/boxes.length):0)+'%';
+  document.getElementById('ptext').textContent=n+' of '+boxes.length+' done';
+}
+boxes.forEach(function(b){
+  b.checked=!!state[b.dataset.id];
+  b.addEventListener('change',function(){state[b.dataset.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}refresh()});
+});
+refresh();
+
+// Active nav highlight
+var links=[].slice.call(document.querySelectorAll('nav#sidebar a.nl'));
+var secs=links.map(function(l){return document.querySelector(l.getAttribute('href'))});
+function onScroll(){
+  var y=window.scrollY+120, idx=0;
+  secs.forEach(function(s,i){ if(s && s.offsetTop<=y) idx=i });
+  links.forEach(function(l,i){l.classList.toggle('active',i===idx)});
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+// Mobile menu
+var sb=document.getElementById('sidebar');
+document.getElementById('menuBtn').addEventListener('click',function(){sb.classList.toggle('open')});
+links.forEach(function(l){l.addEventListener('click',function(){sb.classList.remove('open')})});
+</script>
+</body>
+</html>
